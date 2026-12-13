@@ -5,6 +5,7 @@ import os from 'os';
 import path from 'path';
 import { Application } from 'express';
 import { randomUUID } from 'crypto';
+import request from 'supertest';
 import { createApp } from '../../src/app';
 import { createDatabase } from '../../src/db/database';
 
@@ -69,6 +70,23 @@ export function seedUser(
   );
 
   return user;
+}
+
+/** Logs a seeded user in through the real API and returns its access token. */
+export async function loginAs(app: Application, user: SeededUser): Promise<string> {
+  const res = await request(app)
+    .post('/api/auth/login')
+    .send({ email: user.email, password: user.password });
+
+  if (res.status !== 200) {
+    throw new Error(`Login failed for ${user.email}: ${res.status} ${JSON.stringify(res.body)}`);
+  }
+
+  return res.body.token as string;
+}
+
+export function bearer(token: string): string {
+  return `Bearer ${token}`;
 }
 
 export function futureDate(hoursFromNow = 48): string {
