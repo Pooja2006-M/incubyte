@@ -23,7 +23,7 @@ function renderLogin() {
       <AuthProvider>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/" element={<h1>Home</h1>} />
+          <Route path="/dashboard" element={<h1>Dashboard</h1>} />
         </Routes>
       </AuthProvider>
     </MemoryRouter>
@@ -49,7 +49,7 @@ describe('LoginPage', () => {
     await userEvent.type(screen.getByLabelText('Password'), 'Password123!');
     await userEvent.click(screen.getByRole('button', { name: /sign in/i }));
 
-    expect(await screen.findByRole('heading', { name: 'Home' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Dashboard' })).toBeInTheDocument();
     expect(api.login).toHaveBeenCalledWith({
       email: 'asha@example.com',
       password: 'Password123!',

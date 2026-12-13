@@ -18,9 +18,22 @@ vi.mock('../src/lib/api', async (importOriginal) => {
 });
 
 describe('App routing', () => {
-  it('redirects anonymous visitors to the login screen', () => {
+  it('shows the public home page to anonymous visitors', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
+        <App />
+      </MemoryRouter>
+    );
+
+    expect(
+      screen.getByRole('heading', { name: /book unforgettable events in seconds/i })
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /sign in/i }).length).toBeGreaterThan(0);
+  });
+
+  it('redirects anonymous visitors from the dashboard to the login screen', () => {
+    render(
+      <MemoryRouter initialEntries={['/dashboard']}>
         <App />
       </MemoryRouter>
     );
@@ -33,13 +46,29 @@ describe('App routing', () => {
     vi.mocked(api.listEvents).mockResolvedValue([makeEvent({ name: 'Indie Night' })]);
 
     render(
-      <MemoryRouter initialEntries={['/']}>
+      <MemoryRouter initialEntries={['/dashboard']}>
         <App />
       </MemoryRouter>
     );
 
     expect(await screen.findByText('Indie Night')).toBeInTheDocument();
     expect(screen.getByText(/sign out/i)).toBeInTheDocument();
+  });
+
+  it('sends a signed-in visitor from the home page to the dashboard', async () => {
+    seedSession(demoUser);
+    vi.mocked(api.listEvents).mockResolvedValue([]);
+
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <App />
+      </MemoryRouter>
+    );
+
+    expect(screen.getAllByRole('link', { name: /go to dashboard/i })[0]).toHaveAttribute(
+      'href',
+      '/dashboard'
+    );
   });
 
   it('redirects non-admin users away from the admin screen', async () => {
