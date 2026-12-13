@@ -18,7 +18,7 @@ export function AdminRoute() {
   const { isAdmin } = useAuth();
 
   if (!isAdmin) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
   return <Outlet />;
@@ -29,7 +29,7 @@ export function PublicOnlyRoute() {
   const { user } = useAuth();
 
   if (user) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
   return <Outlet />;

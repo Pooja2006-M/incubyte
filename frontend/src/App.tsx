@@ -4,6 +4,7 @@ import { AdminRoute, ProtectedRoute, PublicOnlyRoute } from './components/RouteG
 import { AuthProvider } from './context/AuthContext';
 import { AdminEventsPage } from './pages/AdminEventsPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
 import { MyBookingsPage } from './pages/MyBookingsPage';
 import { RegisterPage } from './pages/RegisterPage';
@@ -12,6 +13,8 @@ export default function App() {
   return (
     <AuthProvider>
       <Routes>
+        <Route path="/" element={<HomePage />} />
+
         <Route element={<PublicOnlyRoute />}>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
@@ -19,7 +22,7 @@ export default function App() {
 
         <Route element={<ProtectedRoute />}>
           <Route element={<AppLayout />}>
-            <Route index element={<DashboardPage />} />
+            <Route path="dashboard" element={<DashboardPage />} />
             <Route path="bookings" element={<MyBookingsPage />} />
             <Route element={<AdminRoute />}>
               <Route path="admin" element={<AdminEventsPage />} />

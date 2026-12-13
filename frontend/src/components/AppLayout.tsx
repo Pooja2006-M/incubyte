@@ -25,7 +25,7 @@ export function AppLayout() {
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-slate-900/85">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
-          <Link to="/" className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
+          <Link to="/dashboard" className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
               <Ticket className="h-5 w-5" />
             </span>
@@ -33,7 +33,7 @@ export function AppLayout() {
           </Link>
 
           <nav className="order-3 flex w-full items-center gap-1 sm:order-none sm:ml-4 sm:w-auto">
-            <NavLink to="/" end className={navClass}>
+            <NavLink to="/dashboard" className={navClass}>
               <Sparkles className="h-4 w-4" />
               Explore
             </NavLink>
