@@ -275,7 +275,7 @@ describe('Events API', () => {
         .send({ name: 'Ghost' });
 
       expect(res.status).toBe(404);
-      expect(res.body.error.code).toBe('NOT_FOUND');
+      expect(res.body.error.code).toBe('EVENT_NOT_FOUND');
     });
 
     it('rejects updates from non-admin users', async () => {

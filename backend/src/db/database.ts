@@ -59,5 +59,8 @@ export function initializeSchema(db: Database.Database): void {
       FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
       FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE CASCADE
     );
+
+    CREATE INDEX IF NOT EXISTS idx_events_date_time ON events(date_time);
+    CREATE INDEX IF NOT EXISTS idx_bookings_user_id ON bookings(user_id);
   `);
 }
