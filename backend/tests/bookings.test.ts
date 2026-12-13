@@ -56,10 +56,12 @@ describe('Bookings API', () => {
   }
 
   async function seatsOf(eventId: string): Promise<number> {
-    const res = await request(ctx.app)
-      .get('/api/events')
-      .set('Authorization', bearer(aliceToken));
-    return res.body.find((event: { id: string }) => event.id === eventId).seatsAvailable;
+    // Read straight from the database so past events (hidden from the
+    // upcoming-only API) are still observable in assertions.
+    const row = ctx.db
+      .prepare('SELECT seats_available FROM events WHERE id = ?')
+      .get(eventId) as { seats_available: number };
+    return row.seats_available;
   }
 
   describe('POST /api/events/:id/book', () => {
